@@ -1,9 +1,13 @@
+// timer.js
+
+// Function to calculate and update the countdown
 const countdown = () => {
+    // Set your event date and time
     const countDate = new Date("December 9, 2025 18:00:00").getTime();
     const now = new Date().getTime();
     const gap = countDate - now;
 
-    // Time calculations for days, hours, minutes and seconds
+    // Time calculations for days, hours, minutes, and seconds
     const second = 1000;
     const minute = second * 60;
     const hour = minute * 60;
@@ -14,10 +18,14 @@ const countdown = () => {
     const textMinute = Math.floor((gap % hour) / minute);
     const textSecond = Math.floor((gap % minute) / second);
 
+    // Update the HTML elements with the countdown
     document.querySelector(".day").innerText = textDay;
     document.querySelector(".hour").innerText = textHour;
     document.querySelector(".minute").innerText = textMinute;
     document.querySelector(".second").innerText = textSecond;
 };
 
+// Update countdown every second
 setInterval(countdown, 1000);
+
+countdown();

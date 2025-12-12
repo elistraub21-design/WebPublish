@@ -1,36 +1,148 @@
+<!DOCTYPE html>
 <html>
 <head>
     <title>Eli Straub</title>
     <link rel="stylesheet" href="stylesheets/home.css">
+    <style>
+        /* DVD Bouncing image styles */
+        #dvd {
+            position: absolute;
+            width: 200px; /* adjust size here to make it bigger */
+            height: 200px; /* adjust size here to make it bigger */
+            pointer-events: none;
+            z-index: 9999;
+            transition: filter 0.1s;
+        }
+
+        /* --- ARROW IMAGE NEXT TO H1 --- */
+        .title-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px; /* <<< adjust spacing between “Eli Straub” and arrow */
+        }
+
+        #arrow-img {
+            width: 250px; /* <<< adjust arrow WIDTH */
+            height: auto; /* keeps proportions */
+        }
+
+        /* OPTIONAL WIGGLE ANIMATION
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(5deg); }
+        }
+        */
+    </style>
 </head>
 <body>
 
-    <button onclick="window.location.href='detail.html'">Blog Detail Page</button>
+    <!-- Top-left buttons -->
+    <button onclick="window.location.href='detail.html'">Blog</button>
     <button onclick="window.location.href='event.html'">Upcoming Events</button>
-<h1>Eli Straub</h1>
-<!--
-    <img src="Images/IMG_5404.JPG" height="266" width="400"alt="Eli Straub" />
-    -->
-     <p>I am a multimedia student with a passion for freelance video editing and graphic design. My journey has been filled 
-        with exciting projects and creative challenges that have shaped me into the artist I am today. This website is a platform 
-        to showcase my work and connect with fellow creatives and collaborators.</p>
 
-     <section class="container">
-        <div class="slider-wrapper">
-            <div class="slider">
-                <img id="slide-1" src="Images/IMG_5404.JPG"/>
-                <img id="slide-2" src="Images/Sam.png"/>
-                <img id="slide-3" src="Images/Museum.png"/>
-                <img id="slide-4" src="Images/Buster.png"/>
-            </div>
-            <div class="slider-nav">
-                <a href="#slide-1"></a>
-                <a href="#slide-2"></a>
-                <a href="#slide-3"></a>
-                <a href="#slide-4"></a>
-            </div>
+    <!-- Centered content -->
+    <div class="center">
+
+        <!-- Wrapping H1 + Arrow -->
+        <div class="title-wrapper">
+            <h1>
+                <a href="https://www.instagram.com/elimadethesethings/" target="_blank" class="insta-link">
+                    Eli Straub
+                </a>
+            </h1>
+
+    
+            <img id="arrow-img" src="Images/Arrow.png" alt="Arrow pointing to Eli">
+        
         </div>
-    </section>
+
+        <section class="container">
+            <div class="slider-wrapper">
+                <div class="slider">
+                    <img id="slide-1" src="Images/IMG_5404.JPG"/>
+                    <img id="slide-2" src="Images/Sam.png"/>
+                    <img id="slide-3" src="Images/Museum.png"/>
+                    <img id="slide-4" src="Images/Buster.png"/>
+                </div>
+
+                <div class="slider-nav">
+                    <a href="#slide-1"></a>
+                    <a href="#slide-2"></a>
+                    <a href="#slide-3"></a>
+                    <a href="#slide-4"></a>
+                </div>
+            </div>
+        </section>
+
+        <br>
+
+        <p>
+            I am a multimedia student with a passion for freelance video editing and graphic design.
+            My journey has been filled with exciting projects and creative challenges that have shaped
+            me into the artist I am today. This website is a platform to showcase my work and connect
+            with fellow creatives.
+        </p>
+    </div>
+
+    <!-- DVD Bouncing Image -->
+    <img id="dvd" src="Images/Nacho.png" alt="DVD Logo">
+
+    <script>
+        const dvd = document.getElementById('dvd');
+
+        // Random starting position
+        let x = Math.random() * (window.innerWidth - 100);
+        let y = Math.random() * (window.innerHeight - 100);
+
+        // Speed and direction
+        let dx = 3;
+        let dy = 2;
+
+        function moveDVD() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            const imgWidth = dvd.offsetWidth;
+            const imgHeight = dvd.offsetHeight;
+
+            x += dx;
+            y += dy;
+
+            // Bounce off edges
+            if (x + imgWidth >= width || x <= 0) {
+                dx = -dx;
+                dvd.style.filter = `hue-rotate(${Math.random() * 360}deg)`;
+            }
+            if (y + imgHeight >= height || y <= 0) {
+                dy = -dy;
+                dvd.style.filter = `hue-rotate(${Math.random() * 360}deg)`;
+            }
+
+            dvd.style.left = x + 'px';
+            dvd.style.top = y + 'px';
+
+            requestAnimationFrame(moveDVD);
+        }
+
+        moveDVD();
+
+        // Adjust position on window resize
+        window.addEventListener('resize', () => {
+            x = Math.min(x, window.innerWidth - dvd.offsetWidth);
+            y = Math.min(y, window.innerHeight - dvd.offsetHeight);
+        });
+    </script>
+<script>
+    const slides = ["#slide-1", "#slide-2", "#slide-3", "#slide-4"];
+    let index = 0;
+
+    function autoScrollSlider() {
+        index = (index + 1) % slides.length;
+        window.location.hash = slides[index];
+    }
+
+    setInterval(autoScrollSlider, 4000);
+</script>
 
 </body>
 </html>

@@ -1,19 +1,75 @@
+/* ========= PAGE STYLES ========= */
 body {
-    background-color: #3dff5a;
+    background-color: #3dff5a;  /* playful green */
     font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 1rem;
 }
 
-p {
-    margin:5px;
+/* ========= TOP-LEFT BUTTON ========= */
+button {
+    background-color: #ffd94d;  
+    border: 2px solid #e6c200;
+    color: #333;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 1rem;           
+    position: absolute;      
+    top: 0;
+    left: 0;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background-color: #ffe570;
+}
+
+/* ========= CENTERED CONTENT ========= */
+.center-text {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.center-text h1,
+.center-text h2,
+.center-text h3,
+.center-text h4 {
+    text-align: center;
+    margin: 10px 0;
+}
+
+.center-text p {
     font-size: 15px;
-    max-width: 400px;
+    margin: 5px auto;
+    max-width: 600px;
 }
 
+/* ========= COUNTDOWN ========= */
 .countdown {
     font-size: 20px;
     font-weight: bold;
-    color: #ff00fb;
+    color: #ffffff;
     margin-top: 10px;
     display: flex;
     gap: 30px;
+    justify-content: center; /* centers countdown horizontally */
+}
+
+.countdown h3 {
+    margin: 0;
+}
+
+/* ========= MAP ========= */
+.map-container {
+    display: flex;
+    justify-content: center;  /* centers the map */
+    margin: 2rem auto;
+}
+
+iframe {
+    border-radius: 10px;      
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
 }

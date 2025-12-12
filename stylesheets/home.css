@@ -1,38 +1,69 @@
 body {
-    background-color: #ffdd30;
+    background-color: rgb(255, 219, 41);
     font-family: Arial, sans-serif;
 }
 
-p {
-    margin:5px;
-    font-size: 15px;
-    max-width: 400px;
-}
-.container {
-   padding:2rem;
+/* H1 as a clickable link */
+h1 {
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 0;
+    font-size: 120px;
 }
 
+h1 a.insta-link {
+    color: #60c2ff;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+h1 a.insta-link:hover {
+    color: #3aa0ff;
+    transform: scale(1.3) rotate(-2deg);
+}
+
+/* Centered content */
+.center {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Paragraph styling */
+p {
+    text-align: center;
+    margin: 5px auto;
+    font-size: 23px;
+    max-width: 780px;
+}
+
+.container {
+    padding: 0;
+}
+
+/* SLIDER STYLES */
 .slider-wrapper {
     position: relative;
     max-width: 48rem;
-    margin: 0 auto;
+    margin: 10px auto 0 auto;
 }
 
 .slider {
     display: flex;
     aspect-ratio: 16/9;
-    overflow-x:auto;
+    overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
     box-shadow: 1.5rem 3rem -0.75rem hsla(0, 0%, 0%, 0.25);
     border-radius: 1rem;
-    -ms-overflow-style: none; /* Hide scrollbar IE and Edge */
-	scrollbar-width: none; /* Hide scrollbar Firefox */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
 
-/* Hide scrollbar for Chrome, Safari and Opera */
 .slider::-webkit-scrollbar {
-	display: none;
+    display: none;
 }
 
 .slider img {
@@ -40,6 +71,7 @@ p {
     scroll-snap-align: start;
     object-fit: cover;
 }
+
 .slider-nav {
     display: flex;
     column-gap: 1rem;
@@ -61,4 +93,48 @@ p {
 
 .slider-nav a:hover {
     opacity: 1;
+}
+
+/* Buttons */
+button {
+    background-color: #ffffff;
+    color: #333;
+    border: 2px solid #333;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px 5px;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background-color: #333;
+    color: #ffdd30;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* --- ARROW IMAGE (positioned independently, doesn't affect layout) --- */
+#arrow-img {
+    position: absolute;
+    top: 120px;   /* <<< adjust UP/DOWN */
+    left: 69%;   /* <<< adjust LEFT/RIGHT */
+    width: 120px; /* <<< adjust ARROW SIZE */
+    height: auto;
+    pointer-events: none;
+}
+
+/* DVD Bouncing Image (kept in CSS so JS can pull size) */
+#dvd {
+    position: absolute;
+    width: 200px; /* adjust size here to make it bigger */
+    height: 200px; /* adjust size here to make it bigger */
+    pointer-events: none;
+    z-index: 9999;
+    transition: filter 0.1s;
 }
